@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - {{FULL_NAME}}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+      background: #fff;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+    .page {
+      min-height: 297mm;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 22pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .header .job-title {
+      font-size: 12pt;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .contact {
+      font-size: 9pt;
+      color: #555;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .contact span::before {
+      content: ' | ';
+      color: #999;
+    }
+    .contact span:first-child::before {
+      content: '';
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .exp-item {
+      margin-bottom: 10px;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .exp-header .role {
+      font-weight: bold;
+      font-size: 11pt;
+    }
+    .exp-header .dates {
+      font-size: 9pt;
+      color: #666;
+    }
+    .exp-item .company {
+      font-size: 10pt;
+      color: #333;
+    }
+    .exp-item .description {
+      font-size: 10pt;
+      color: #333;
+      margin-top: 4px;
+    }
+    .edu-item {
+      margin-bottom: 8px;
+    }
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .edu-header .degree {
+      font-weight: bold;
+      font-size: 11pt;
+    }
+    .edu-header .year {
+      font-size: 9pt;
+      color: #666;
+    }
+    .edu-item .institution {
+      font-size: 10pt;
+      color: #333;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .skills-list span {
+      font-size: 10pt;
+      color: #333;
+    }
+    .skills-list span:not(:last-child)::after {
+      content: ' \2022';
+      color: #999;
+      margin-left: 4px;
+    }
+    .watermark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .watermark-text {
+      position: absolute;
+      font-size: 40px;
+      color: #999;
+      opacity: 0.08;
+      transform: rotate(-45deg);
+      white-space: nowrap;
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>{{FULL_NAME}}</h1>
+      <div class="job-title">{{JOB_TITLE}}</div>
+      <div class="contact">
+        {{EMAIL}}
+        {{PHONE}}
+        {{LOCATION}}
+        {{LINKEDIN}}
+        {{WEBSITE}}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Professional Summary</div>
+      <p>{{SUMMARY}}</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Experience</div>
+      {{EXPERIENCE_ITEMS}}
+    </div>
+
+    <div class="section">
+      <div class="section-title">Education</div>
+      {{EDUCATION_ITEMS}}
+    </div>
+
+    <div class="section">
+      <div class="section-title">Skills</div>
+      <div class="skills-list">
+        {{SKILLS_LIST}}
+      </div>
+    </div>
+  </div>
+  <div class="watermark" id="watermark"></div>
+</body>
+</html>
