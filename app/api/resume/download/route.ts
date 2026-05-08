@@ -196,9 +196,11 @@ export async function POST(request: NextRequest) {
       }
     })
 
+    const pdfBuffer = Buffer.from(pdf)
+
     await browser.close()
 
-    return new NextResponse(pdf, {
+    return new NextResponse(pdfBuffer, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="resume.pdf"',
