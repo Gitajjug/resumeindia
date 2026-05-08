@@ -75,6 +75,7 @@ export default function ResumeEditorPage() {
   const [resume, setResume] = useState<Resume | null>(null)
   const [content, setContent] = useState<ResumeContent>(defaultContent)
   const [title, setTitle] = useState('Untitled Resume')
+  const [titleEdited, setTitleEdited] = useState(false)
   const [editingTitle, setEditingTitle] = useState(false)
   const [titleInput, setTitleInput] = useState('')
   const [template, setTemplate] = useState('classic')
@@ -109,7 +110,9 @@ export default function ResumeEditorPage() {
     const r = data as Resume
     setResume(r)
     setTemplate(r.template_id)
-    setTitle(r.title)
+    if (!titleEdited) {
+      setTitle(r.title || 'Untitled Resume')
+    }
     setContent({
       personal: {
         name: r.content?.personal?.name || '',
@@ -256,11 +259,16 @@ export default function ResumeEditorPage() {
     markChanged()
   }
 
-  function handleTitleSave() {
+  async function handleTitleSave() {
+    setTitle(titleInput)
+    setTitleEdited(true)
     setEditingTitle(false)
+    await supabase
+      .from('resumes')
+      .update({ title: titleInput })
+      .eq('id', resumeId)
     setSaveStatus('')
-    contentChangedRef.current = true
-    saveResume()
+    contentChangedRef.current = false
   }
 
   function handleTemplateChange(val: string) {
