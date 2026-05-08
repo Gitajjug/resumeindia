@@ -196,15 +196,15 @@ export async function POST(request: NextRequest) {
       }
     })
 
-    const pdfBuffer = Buffer.from(pdf)
+    const buffer = Buffer.from(pdf.buffer)
 
     await browser.close()
 
-    return new NextResponse(pdfBuffer, {
+    return new NextResponse(buffer, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="resume.pdf"',
-      },
+      }
     })
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Failed to generate PDF'
