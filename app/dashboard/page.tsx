@@ -23,6 +23,13 @@ export default function DashboardPage() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false)
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
     if (!user?.id) {
       setResumes([])
       setLoading(false)
@@ -32,10 +39,6 @@ export default function DashboardPage() {
     let cancelled = false
 
     async function fetchResumes() {
-      if (!user?.id) {
-        setLoading(false)
-        return
-      }
       setLoading(true)
       try {
         const { data, error } = await supabase
