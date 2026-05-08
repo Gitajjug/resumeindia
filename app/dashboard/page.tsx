@@ -32,6 +32,10 @@ export default function DashboardPage() {
     let cancelled = false
 
     async function fetchResumes() {
+      if (!user?.id) {
+        setLoading(false)
+        return
+      }
       setLoading(true)
       try {
         const { data, error } = await supabase
