@@ -44,7 +44,7 @@ export default function DashboardPage() {
         const { data, error } = await supabase
           .from('resumes')
           .select('*')
-          .eq('user_id', user.id)
+          .eq('user_id', user!.id)
           .order('updated_at', { ascending: false })
 
         if (cancelled) return
