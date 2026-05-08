@@ -45,52 +45,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user])
 
   useEffect(() => {
-    let mounted = true
+    const maxWait = setTimeout(() => {
+      setLoading(false)
+    }, 3000)
 
-    async function init() {
-      try {
-        const { data: { session } } = await supabase.auth.getSession()
-
-        if (!mounted) return
-
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        clearTimeout(maxWait)
         if (session?.user) {
           setUser(session.user)
-          const userPlan = await fetchUserPlan(session.user.id)
-          if (mounted) {
-            setPlan(userPlan)
+          try {
+            const { data } = await supabase
+              .from('users')
+              .select('plan')
+              .eq('id', session.user.id)
+              .single()
+            setPlan(data?.plan || 'free')
+          } catch {
+            setPlan('free')
           }
+        } else {
+          setUser(null)
+          setPlan('free')
         }
-      } catch (err) {
-        console.error('Auth init error:', err)
-      } finally {
-        if (mounted) {
-          setLoading(false)
-        }
-      }
-    }
-
-    init()
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (!mounted) return
-
-      if (session?.user) {
-        setUser(session.user)
-        const userPlan = await fetchUserPlan(session.user.id)
-        if (mounted) {
-          setPlan(userPlan)
-        }
-      } else {
-        setUser(null)
-        setPlan(null)
-      }
-      if (mounted) {
         setLoading(false)
       }
-    })
+    )
 
     return () => {
-      mounted = false
+      clearTimeout(maxWait)
       subscription.unsubscribe()
     }
   }, [])
