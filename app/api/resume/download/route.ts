@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readFileSync } from 'fs'
 import { join } from 'path'
-import puppeteer from 'puppeteer'
+import chromium from '@sparticuz/chromium'
+import puppeteer from 'puppeteer-core'
 import type { ResumeContent, Experience, Education } from '@/types/index'
 
 function buildClassicExperience(exp: Experience): string {
@@ -177,8 +178,10 @@ export async function POST(request: NextRequest) {
     html = html.replace('</body>', watermarkHTML + '\n</body>')
 
     const browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+      args: chromium.args,
+      defaultViewport: chromium.defaultViewport,
+      executablePath: await chromium.executablePath(),
+      headless: chromium.headless,
     })
 
     const page = await browser.newPage()
