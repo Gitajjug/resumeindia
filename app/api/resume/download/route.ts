@@ -200,7 +200,7 @@ export async function POST(request: NextRequest) {
 
     await browser.close()
 
-    return new NextResponse(buffer, {
+    return new Response(buffer, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="resume.pdf"',
