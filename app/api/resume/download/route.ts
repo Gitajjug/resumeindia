@@ -194,13 +194,18 @@ export async function POST(request: NextRequest) {
         bottom: '0.75in',
         left: '0.75in'
       }
-    })
-
-    const buffer = Buffer.from(pdf.buffer)
+    }) as unknown as Uint8Array
 
     await browser.close()
 
-    return new Response(buffer, {
+    const pdfBase64 = Buffer.from(pdf).toString('base64')
+    const binaryString = atob(pdfBase64)
+    const bytes = new Uint8Array(binaryString.length)
+    for (let i = 0; i < binaryString.length; i++) {
+      bytes[i] = binaryString.charCodeAt(i)
+    }
+
+    return new Response(bytes, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="resume.pdf"',
