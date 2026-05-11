@@ -281,7 +281,34 @@ export default function HomePage() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {templates.map((t) => (
-              <div key={t.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+              <div key={t.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow" style={{position:'relative'}}>
+                {t.id === 'minimal' ? (
+                  <span style={{
+                    position:'absolute',
+                    top:'10px',
+                    right:'10px',
+                    background:'#7e22ce',
+                    color:'white',
+                    fontSize:'11px',
+                    fontWeight:'700',
+                    padding:'3px 10px',
+                    borderRadius:'999px',
+                    zIndex:10
+                  }}>Pro</span>
+                ) : (
+                  <span style={{
+                    position:'absolute',
+                    top:'10px',
+                    right:'10px',
+                    background:'#166534',
+                    color:'white',
+                    fontSize:'11px',
+                    fontWeight:'700',
+                    padding:'3px 10px',
+                    borderRadius:'999px',
+                    zIndex:10
+                  }}>Free</span>
+                )}
                 <div className="relative mb-4">
                   {t.preview}
                 </div>
