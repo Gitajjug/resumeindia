@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 
 const features = [
@@ -93,6 +94,68 @@ const templates = [
   },
 ]
 
+function ComingSoonBanner() {
+  const [email, setEmail] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (email.trim()) setSubmitted(true)
+  }
+
+  return (
+    <section className="w-full bg-gradient-to-r from-indigo-600 to-purple-700">
+      <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+          <div className="flex-1">
+            <span className="inline-block text-xs font-semibold tracking-widest uppercase text-yellow-400 bg-yellow-400/10 px-3 py-1 rounded-full mb-4">
+              Coming Soon
+            </span>
+            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+              ✨ AI-Powered ATS Score &amp; Job Match Analysis
+            </h2>
+            <p className="text-indigo-100 text-base leading-relaxed max-w-xl">
+              Paste any job description and instantly see how well your resume matches. Get keyword suggestions, ATS compatibility score, and AI-generated improvements — tailored for Indian job portals like Naukri, Shine and Indeed.
+            </p>
+          </div>
+          <div className="flex-shrink-0 w-full lg:w-auto">
+            {submitted ? (
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl px-6 py-5 text-center border border-white/20">
+                <p className="text-yellow-400 font-semibold text-lg">✅ You&apos;re on the list!</p>
+                <p className="text-indigo-100 text-sm mt-1">We&apos;ll notify you when it launches.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      type="email"
+                      required
+                      placeholder="Get notified when it launches"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full sm:w-64 px-4 py-3 rounded-lg border border-white/20 bg-white/10 text-white placeholder-indigo-200 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="px-6 py-3 bg-yellow-400 hover:bg-yellow-300 text-indigo-900 font-semibold rounded-lg transition-colors text-sm whitespace-nowrap"
+                    >
+                      Notify Me
+                    </button>
+                  </div>
+                  <p className="text-indigo-200 text-xs text-center sm:text-left">
+                    Join 500+ job seekers on the waitlist
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -165,6 +228,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Coming Soon Banner */}
+      <ComingSoonBanner />
 
       {/* Features */}
       <section className="py-20 bg-gray-50">
