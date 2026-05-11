@@ -104,7 +104,19 @@ export default async function ResumeTemplatePage({ params }: { params: Promise<{
               <div style={{background:'white', borderRadius:'12px',
                            overflow:'hidden', boxShadow:'0 4px 6px rgba(0,0,0,0.07)',
                            border:'2px solid #e2e8f0', transition:'transform 0.2s',
-                           cursor:'pointer'}}>
+                           cursor:'pointer', position:'relative'}}>
+                <span style={{
+                  position:'absolute',
+                  top:'10px',
+                  right:'10px',
+                  background:'#166534',
+                  color:'white',
+                  fontSize:'11px',
+                  fontWeight:'700',
+                  padding:'3px 10px',
+                  borderRadius:'999px',
+                  zIndex:10
+                }}>Free</span>
                 {/* Preview */}
                 <div style={{background:'#f1f5f9', padding:'20px', height:'200px',
                              display:'flex', alignItems:'center', justifyContent:'center',
@@ -165,7 +177,19 @@ export default async function ResumeTemplatePage({ params }: { params: Promise<{
               {/* Modern Card */}
               <div style={{background:'white', borderRadius:'12px',
                            overflow:'hidden', boxShadow:'0 4px 6px rgba(0,0,0,0.07)',
-                           border:'2px solid #e2e8f0'}}>
+                           border:'2px solid #e2e8f0', position:'relative'}}>
+                <span style={{
+                  position:'absolute',
+                  top:'10px',
+                  right:'10px',
+                  background:'#166534',
+                  color:'white',
+                  fontSize:'11px',
+                  fontWeight:'700',
+                  padding:'3px 10px',
+                  borderRadius:'999px',
+                  zIndex:10
+                }}>Free</span>
                 {/* Preview */}
                 <div style={{background:'#f1f5f9', padding:'20px', height:'200px',
                              display:'flex', alignItems:'center', justifyContent:'center',
@@ -229,7 +253,19 @@ export default async function ResumeTemplatePage({ params }: { params: Promise<{
               {/* Minimal Card */}
               <div style={{background:'white', borderRadius:'12px',
                            overflow:'hidden', boxShadow:'0 4px 6px rgba(0,0,0,0.07)',
-                           border:'2px solid #e2e8f0'}}>
+                           border:'2px solid #e2e8f0', position:'relative'}}>
+                <span style={{
+                  position:'absolute',
+                  top:'10px',
+                  right:'10px',
+                  background:'#7e22ce',
+                  color:'white',
+                  fontSize:'11px',
+                  fontWeight:'700',
+                  padding:'3px 10px',
+                  borderRadius:'999px',
+                  zIndex:10
+                }}>Pro</span>
                 {/* Preview */}
                 <div style={{background:'#f1f5f9', padding:'20px', height:'200px',
                              display:'flex', alignItems:'center', justifyContent:'center',
